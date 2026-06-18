@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파격 아/림/무/료/나/눔 포트폴리오</title>
+    <style>
+        /* -------------------------------------------------------------
+           [1. RESET & GENERAL STYLES]
+           주 색상: 진한 파랑색 (#002FA7) & 흰색
+        ------------------------------------------------------------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        :root {
+            --primary-blue: #002FA7;
+            --white: #ffffff;
+            --bg-light: #f4f6fc;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--primary-blue);
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--white);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* -------------------------------------------------------------
+           [2. MAIN HERO SECTION - 전단지 스타일]
+        ------------------------------------------------------------- */
+        header.flyer-hero {
+            background: var(--white);
+            border: 5px solid var(--primary-blue);
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 47, 167, 0.15);
+        }
+
+        /* 파격 스티커 효과 */
+        .shock-badge {
+            background: var(--primary-blue);
+            color: var(--white);
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        .main-title {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            word-break: keep-all;
+        }
+
+        .sub-title-typo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-bottom: 3px double var(--primary-blue);
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+
+        .condition-box {
+            border-top: 2px dashed var(--primary-blue);
+            border-bottom: 2px dashed var(--primary-blue);
+            padding: 15px 10px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 600;
+            word-break: keep-all;
+        }
+
+        /* 인터랙티브 원/구름 메뉴 그룹 */
+        .interactive-menu-group {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            gap: 15px;
+        }
+
+        .menu-circle {
+            width: 100px;
+            height: 100px;
+            border: 3px solid var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            cursor: pointer;
+            background: var(--white);
+            transition: var(--transition);
+        }
+
+        .menu-circle:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* 구름 모양 안즐겁다! 대신 텍스트 중심 배지 */
+        .cloud-badge {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 15px 25px;
+            font-weight: 900;
+            border-radius: 50px;
+            position: relative;
+            animation: bounce 2s infinite;
+            font-size: 1.2rem;
+            letter-spacing: -1px;
+        }
+
+        /* 클릭 유도 문구 라인들 */
+        .trigger-text-line {
+            background: var(--bg-light);
+            padding: 12px;
+            font-weight: 700;
+            margin: 15px 0;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            word-break: keep-all;
+        }
+
+        .trigger-text-line:hover {
+            border: 2px solid var(--primary-blue);
+            background: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .playlist-trigger-box {
+            border: 3px solid var(--primary-blue);
+            padding: 15px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            cursor: pointer;
+            background: var(--white);
+            transition: var(--transition);
+            margin: 25px 0;
+        }
+
+        .playlist-trigger-box:hover {
+            background: #f0f4ff;
+            letter-spacing: 2px;
+        }
+
+        .target-dream-bold {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-top: 20px;
+            cursor: pointer;
+            display: inline-block;
+            transition: var(--transition);
+        }
+        .target-dream-bold:hover {
+            transform: skewX(-10deg);
+            text-decoration: underline;
+        }
+
+        /* -------------------------------------------------------------
+           [3. CONTENT DISPLAY AREA (DYNAMICS)]
+        ------------------------------------------------------------- */
+        .display-section {
+            display: none;
+            animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            margin-top: 30px;
+        }
+
+        .display-section.active {
+            display: block;
+        }
+
+        /* 관심사: 본질에 집중하기 포스터 스타일 */
+        .poster-essence {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 50px 30px;
+            position: relative;
+            border: 5px solid var(--white);
+            outline: 5px solid var(--primary-blue);
+            text-align: left;
+        }
+
+        .poster-essence .huge-bg-text {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
+        }
+
+        .poster-essence .star-deco {
+            width: 140px;
+            height: 140px;
+            background: var(--white);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .poster-essence .content-box {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            font-weight: 500;
+            margin-top: 20px;
+            border-left: 4px solid var(--white);
+            padding-left: 15px;
+        }
+
+        /* 취미: 공부가 뭔지 짤 패러디 스타일 */
+        .meme-study-style {
+            background: var(--white);
+            border: 4px solid var(--primary-blue);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .meme-study-style .green-box-mock {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 40px 30px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            line-height: 2;
+            letter-spacing: 2px;
+            word-break: keep-all;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.1);
+        }
+
+        /* 내가좋다함: 사랑의 형태들 포스터 스타일 */
+        .poster-love-shapes {
+            background: var(--white);
+            border: 3px solid var(--primary-blue);
+            padding: 30px 20px;
+        }
+
+        .poster-love-shapes .title-area {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .ingredient-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .ingredient-table th, .ingredient-table td {
+            border: 1px solid var(--primary-blue);
+            padding: 12px;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        .ingredient-table th {
+            background: var(--primary-blue);
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .ingredient-table tr:hover {
+            background: #f0f4ff;
+        }
+
+        /* 성격/특징: 충격 벌써 12시 짤 스타일 */
+        .shock-12oclock {
+            background: #000;
+            color: var(--white);
+            border: 5px double var(--white);
+            outline: 5px solid var(--primary-blue);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .shock-12oclock .alert-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            animation: flashText 0.8s infinite alternate;
+        }
+
+        .shock-12oclock .quote-real {
+            background: rgba(255,255,255,0.1);
+            border: 2px dashed var(--white);
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .shock-12oclock .side-deco-text {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            letter-spacing: 3px;
+            margin: 5px 0;
+        }
+
+        /* 플레이리스트: 영수증 서식 스타일 */
+        .receipt-style {
+            background: var(--white);
+            border: 2px solid var(--primary-blue);
+            padding: 30px 20px;
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.05);
+            font-family: monospace, sans-serif;
+        }
+
+        .receipt-style .receipt-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: 5px;
+            margin-bottom: 5px;
+        }
+
+        .receipt-style .bar-code {
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(90deg, #002FA7 0%, #002FA7 10%, transparent 10%, transparent 15%, #002FA7 15%, #002FA7 30%, transparent 30%, transparent 35%, #002FA7 35%, #002FA7 40%, transparent 40%, transparent 55%, #002FA7 55%, #002FA7 70%, transparent 70%, transparent 75%, #002FA7 75%, #002FA7 100%);
+            margin: 15px 0;
+        }
+
+        .receipt-style .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--primary-blue);
+            font-size: 1rem;
+        }
+
+        /* 내 목표와 꿈: 못받은 복 대신 받아드립니다 스타일 */
+        .dream-banner-style {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 4px;
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .dream-banner-style .tel-mock {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .dream-banner-style .main-target-text {
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: var(--white);
+            color: var(--primary-blue);
+            padding: 15px 10px;
+            margin: 20px 0;
+            word-break: keep-all;
+        }
+
+        /* -------------------------------------------------------------
+           [4. ADDITIONAL COMPULSORY SECTIONS]
+        ------------------------------------------------------------- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            background: var(--white);
+            border: 2px solid var(--primary-blue);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 5px 5px 0px var(--primary-blue);
+        }
+
+        .skill-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar-container {
+            background: #e0e7ff;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: var(--primary-blue);
+            height: 100%;
+            width: 0;
+            transition: width 1s ease-in-out;
+        }
+
+        /* 하단 고정형 팁 문구 */
+        .info-tip {
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 40px 0 20px 0;
+            opacity: 0.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--primary-blue);
+            margin-top: 60px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* -------------------------------------------------------------
+           [5. ANIMATIONS]
+        ------------------------------------------------------------- */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.03); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes flashText {
+            0% { color: #ffffff; }
+            100% { color: #002FA7; }
+        }
+
+        /* 반응형 모바일 최적화 */
+        @media (max-width: 600px) {
+            .main-title { font-size: 2rem; }
+            .sub-title-typo { font-size: 1.1rem; }
+            .poster-essence .huge-bg-text { font-size: 2.3rem; }
+            .dream-banner-style .main-target-text { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="flyer-hero">
+            <div class="shock-badge">파격 특가</div>
+            <h1 class="main-title">아 / 림 / 무 / 료 / 나 / 눔</h1>
+            <p class="sub-title-typo" id="typing-hero">인생 야호다 이것들아</p>
+            
+            <div class="condition-box">
+                조건: 재미없는 인생에 지치신 분, 정신병 있으신 분 모두 저를 보세요. 아주 잘 살고 있습니다.
+            </div>
+
+            <div class="interactive-menu-group">
+                <div class="menu-circle" onclick="showSection('interest-essence')">관심사</div>
+                <div class="menu-circle" onclick="showSection('hobby-meme')">취미</div>
+                <div class="menu-circle" onclick="showSection('love-shapes')">내가좋다함</div>
+                <div class="cloud-badge">안즐겁다!</div>
+            </div>
+
+            <div class="trigger-text-line" onclick="showSection('personality-shock')">
+                [클릭] 주변인들에게 성격과 특징을 물어봤습니다. 조만간 족치러 갈 예정입니다.
+            </div>
+
+            <div class="playlist-trigger-box" onclick="showSection('playlist-receipt')">
+                근데제플리좀 들.어.주.세.요
+            </div>
+
+            <div class="target-dream-bold" onclick="showSection('dream-banner')">
+                02) 내-목표와꿈
+            </div>
+        </header>
+
+        <main>
+            
+            <section id="interest-essence" class="display-section">
+                <div class="poster-essence">
+                    <div class="huge-bg-text">자나깨나<br>본질에<br>집중하기</div>
+                    <div class="star-deco"></div>
+                    <div class="content-box">
+                        <strong>[관심 분야]</strong><br>
+                        • 갸루 (GAL Culture)<br>
+                        • 너 (바로 당신)
+                    </div>
+                </div>
+            </section>
+
+            <section id="hobby-meme" class="display-section">
+                <div class="meme-study-style">
+                    <div class="green-box-mock">
+                        그림이 뭔데? 그림이 뭔지 알려주고 하라 그래야지, 그림이 뭔지 그것에 대해 정확히 알려주지도 않고 대뜸 언제부터 잘 그릴 거냐 그러면 내가 너무 당황스럽지.<br><br>
+                        취미는 미술이지만 미술을 좋아하는 건 축복이자 재앙이다. 미감 떨어지면 죽고 싶고 지금 이 사이트 만드는데도 정말 미감 떨어져서 제미나이한테 나가죽으라고 몇 번을 외친지도 모르겠고!!
+                    </div>
+                </div>
+            </section>
+
+            <section id="love-shapes" class="display-section">
+                <div class="poster-love-shapes">
+                    <div class="title-area">내가 사랑하는 것들</div>
+                    <p style="text-align:center; font-weight:700;">[성분 분석 및 애정 리스트]</p>
+                    <table class="ingredient-table">
+                        <thead>
+                            <tr>
+                                <th>구분</th>
+                                <th>사랑하는 대상 명칭</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>인물 / 멘토</td><td>요섭쌤, 담이쌤</td></tr>
+                            <tr><td>아티스트</td><td>요네즈 켄시 (Yonezu Kenshi)</td></tr>
+                            <tr><td>아티스트</td><td>호시노 겐 (Hoshino Gen)</td></tr>
+                            <tr><td>배우</td><td>아야노 고, 오카다 마사키</td></tr>
+                            <tr><td>콘텐츠 / 애니</td><td>은혼 (Gintama)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="personality-shock" class="display-section">
+                <div class="shock-12oclock">
+                    <div class="side-deco-text">WARNING! 과몰입금지! WARNING!</div>
+                    <div class="alert-title">충격! 벌써 12시</div>
+                    <p style="margin: 10px 0; font-weight: 700;">인줄 알았습니까? 시계를 보세요 새벽입니다.</p>
+                    
+                    <div class="quote-real">
+                        <strong>[실제 주변인 증언 요약본]</strong><br><br>
+                        "얘 미친사람 같아요" - 서ㅎ원 -<br><br>
+                        "정신 병원비 내줄게용" - 오ㅈ현 -<br><br>
+                        "정신병자새끼" - 김ㅈ율 -
+                    </div>
+
+                    <div class="side-deco-text">본 내용은 사실과 다르며 저는 이렇지 않습니다.</div>
+                    <div class="side-deco-text">사실과 무관함 / 과몰입 절대 금지</div>
+                </div>
+            </section>
+
+            <section id="playlist-receipt" class="display-section">
+                <div class="receipt-style">
+                    <div class="receipt-title">PLAYLIST</div>
+                    <p style="text-align:center; font-size:0.8rem;">THANK YOU FOR LISTENING</p>
+                    <div class="bar-code"></div>
+                    
+                    <div id="receipt-items"></div>
+                    
+                    <div class="item-row" style="border-top: 2px solid var(--primary-blue); font-weight:900; margin-top:15px;">
+                        <span>TOTAL TRACKS</span>
+                        <span>9 SONGS</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dream-banner" class="display-section">
+                <div class="dream-banner-style">
+                    <div class="tel-mock">TEL: 02-ARIM-YAHHO</div>
+                    <div class="huge-bg-text" style="font-size:2rem; font-weight:900;">앞으로 해보고 싶은 것: 나가 죽기</div>
+                    <div class="main-target-text">짧고 굵게 살다 가기</div>
+                    <p style="font-size:0.9rem; opacity:0.9;">개인적소망, 간절한바램, 걱정거리까지 싹-다 해결!!</p>
+                </div>
+            </section>
+
+            <section class="skills-grid">
+                <div class="skill-card">
+                    <h4>미술 (Art & Design)</h4>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" data-width="95%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h4>인터넷 탐구 (인탐)</h4>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" data-width="100%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h4>J-POP 감상</h4>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" data-width="90%"></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <p class="info-tip">각 메뉴와 텍스트 라인을 클릭하면 해당 디자인 포스터가 활성화됩니다.</p>
+
+        <footer>
+            Made with AI & My Imagination
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initTypingEffect();
+            animateProgressBars();
+            buildPlaylistReceipt();
+        });
+
+        function initTypingEffect() {
+            const element = document.getElementById('typing-hero');
+            const txt = '인생 야호다 이것들아';
+            element.innerHTML = '';
+            let i = 0;
+            
+            function type() {
+                if (i < txt.length) {
+                    element.innerHTML += txt.charAt(i);
+                    i++;
+                    setTimeout(type, 150);
+                }
+            }
+            type();
+        }
+
+        function animateProgressBars() {
+            const bars = document.querySelectorAll('.progress-bar');
+            bars.forEach(bar => {
+                const targetWidth = bar.getAttribute('data-width');
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 500);
+            });
+        }
+
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.display-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            const target = document.getElementById(sectionId);
+            if(target) {
+                target.classList.add('active');
+                target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function buildPlaylistReceipt() {
+            const receiptContainer = document.getElementById('receipt-items');
+            
+            const playlist = [
+                { no: '01', title: 'サクラミツツキ', artist: 'SPYAIR' },
+                { no: '02', title: 'プライド革命', artist: 'CHiCO with HoneyWorks' },
+                { no: '03', title: '感電', artist: 'Kenshi Yonezu' },
+                { no: '04', title: 'がらくた', artist: 'Kenshi Yonezu' },
+                { no: '05', title: '春雷', artist: 'Kenshi Yonezu' },
+                { no: '06', title: 'POP VIRUS', artist: 'Gen Hoshino' },
+                { no: '07', title: '恋', artist: 'Gen Hoshino' },
+                { no: '08', title: 'ア・アプリオリ', artist: 'A_Priori' },
+                { no: '09', title: '火星人', artist: 'Alien' }
+            ];
+
+            playlist.forEach(track => {
+                const row = document.createElement('div');
+                row.className = 'item-row';
+                row.innerHTML = `
+                    <span>${track.no} ${track.title}</span>
+                    <span>PLAY</span>
+                `;
+                receiptContainer.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>
